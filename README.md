@@ -12,6 +12,6 @@ This D-Lab practicum assumes you’ve had an introduction to supervised learning
 
 Keep the work easy to find. Read the CSV in `data/`. Have the agent write runnable Python in `analysis/` and put generated tables or figures in `outputs/`. It can create those two folders as needed. Give it one prompt at a time. Read what it did before moving on.
 
-The [data guide](data/README.md) explains where the six columns came from. The [checkpoints](solutions/Checkpoints.md) are there if you get stuck.
+The [data guide](data/README.md) explains where the six columns came from.
 
 Adapted for the NIH R25 workshop using [D-Lab’s Agentic AI for Research Workflows](https://github.com/dlab-berkeley/Agentic-AI-Research-Workflows) and [Python Machine Learning](https://github.com/dlab-berkeley/Python-Machine-Learning). [More from Berkeley D-Lab](https://dlab.berkeley.edu/)
