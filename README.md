@@ -1,17 +1,39 @@
 # NIH R25 Machine Learning Practicum
 
-Which tells you more about someone’s chance of dying in the next five years: their age, or a week of activity measured at their hip? Take a guess. Then give the paper to your agent and see if you can reproduce the answer.
+This workshop is built for D-Lab's upcoming R25 NIH program exploring using AI tools for the behavioral and social sciences. It specifically explores how to use machine learning to predict 5-year mortality in patients using demographic and movement related variables, based on a paper by [Smirnova et al., 2020](https://academic.oup.com/biomedgerontology/article/75/9/1779/5555985).
 
-This D-Lab practicum assumes you’ve had an introduction to supervised learning. Open this folder in your coding agent and start with the first lesson.
+This workshop is designed to be "agent-forward": all computations are handed to an agent, but the workshop stops to ask questions and interrogate the analyses. This workshop is conceptually related to other D-Lab workshops on [Python Machine Learning](https://github.com/dlab-berkeley/Python-Machine-Learning) and [Agentic AI for Research Workflows](https://github.com/dlab-berkeley/Agentic-AI-Research-Workflows).
+
+## Lessons
+These are the lessons in the workshop:
 
 | Lesson | What you’ll do |
 |---|---|
-| [1. Send an Agent at a Paper](lessons/1_Paper_Replication.md) | Start with age and activity, then replicate the full study and compare results. |
-| [2. Take the Model Apart](lessons/2_Take_the_Model_Apart.md) | Explore an activity-only model and build an interactive classification dashboard. |
-| [3. Think Bigger](lessons/3_Think_Bigger.md) | Design one extension you’d actually want to run. |
+| [1. Paper Replication](lessons/1_Paper_Replication.md) | Replicate the study’s findings and compare your results with the published numbers. |
+| [2. ML Concepts](lessons/2_ML_Concepts.md) | Explore the data, cross-validate a model, and build an interactive dashboard to examine precision and recall. |
+| [3. Think Bigger](lessons/3_Think_Bigger.md) | Extend the study by testing a new model, comparing performance across groups, or checking calibration. |
 
-Keep the work easy to find. Read the CSV in `data/`. Have the agent write runnable Python in `analysis/` and put generated tables or figures in `outputs/`. It can create those two folders as needed. Give it one prompt at a time. Read what it did before moving on.
+## Folder Structure
 
 The [data guide](lessons/1_Paper_Replication.md#dataset) describes the 33 predictors, outcome, participant ID, survey weight, and fold assignment.
 
-Adapted for the NIH R25 workshop using [D-Lab’s Agentic AI for Research Workflows](https://github.com/dlab-berkeley/Agentic-AI-Research-Workflows) and [Python Machine Learning](https://github.com/dlab-berkeley/Python-Machine-Learning). [More from Berkeley D-Lab](https://dlab.berkeley.edu/)
+```text
+NIH-R25-Machine-Learning/
+├── README.md
+├── lessons/    # Three workshop lessons in Markdown
+├── data/
+│   ├── participants.csv       # Workshop dataset
+│   └── build_participants.R   # Rebuilds the CSV from the authors’ archive
+├── analysis/   # Python scripts for the analyses
+├── outputs/    # Results, figures, and interactive dashboards
+└── images/     # Images for the workshop materials
+```
+
+## AI Disclosure
+
+An AI tool drafted the first version of this workshop per a specification written by the author, in accordance with the D-Lab style guide. After review, the author drafted a new specification and had the AI model rewrite much of the workshop. Finally, the author closely reviewed each section, restructuring and rewriting individual components to improve clarity, tone, and pedagogical quality.
+
+## Contributors
+
+* Pratik Sachdeva
+* GPT-6.2 Astra

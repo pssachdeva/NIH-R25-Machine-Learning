@@ -57,7 +57,7 @@ These are not predictors, but columns in our dataset that are important. In part
 | wtmec4yr_adj_norm | Adjusted, normalized four-year examination survey weight |
 | fold | Held-out group, numbered 1–10 |
 
-## 🥊 Challenge 1 — Replicate the Paper
+## 🥊 Challenge 1: Replicate the Paper
 
 ### Start with age and activity
 

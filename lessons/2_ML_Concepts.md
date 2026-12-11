@@ -83,24 +83,31 @@ Step from fold 9 to fold 10. How much does the final fold move the average?
 
 ## 5. Model Evaluation: Precision and Recall
 
-Imagine inviting participants to a follow-up study based on their scores. We’ll flag everyone with a score at or above a chosen **threshold**. What happens to the invitation list if we lower it from 20% to 10%?
+Let's say we deploy this model, and we invite participants to a follow-up study based on their scores. We need to make a decision on who to invite - this means setting a threshold. Specifically, flag everyone with a score at or above a chosen **threshold**. 
+
+What happens to the invitation list if we lower it from 20% to 10%? How does that affect accuracy? There is a tradeoff here with respect to how many people we mistakenly invite, and how many people we fail to invite that we should have.
+
+We have metrics to assess this! Run the following prompt:
 
 > Write and run `analysis/evaluate.py` using the saved held-out scores. Save `outputs/thresholds.png` with side-by-side confusion matrices at 0.20 and 0.10. Label rows by actual outcome and columns by invitation status. Show counts in people and annotate each matrix with precision and recall. Add a precision-recall curve with both thresholds marked. Keep the scores fixed.
 
 At 20%, we invite 347 people, including 107 who died within five years. The same 107 people appear in two different fractions.
 
-- **Precision** — Of everyone invited, how many died within five years? **107 / 347 = 31%**.
-- **Recall** — Of everyone who died within five years, how many did we invite? **107 / 297 = 36%**.
+We can quantify this performance with two main metrics:
+
+- **Precision:** Of everyone invited, how many died within five years? **107 / 347 = 31%**.
+- **Recall:** Of everyone who died within five years, how many did we invite? **107 / 297 = 36%**.
 
 At 10%, we invite **979** people and reach **200** of the 297 who died. Calculate both fractions before checking the figure. What did the extra 632 invitations buy?
 
+Precision and Recall are basically reflections of how much we want to balance false positives and false negatives.
 
 ## 🥊 Challenge 2: Build an Interactive Classification Dashboard
+
+OK, let's try something bigger and more ambitious. Agents can unlock pretty powerful tools to interact with our data. So we try the following:
 
 > Combine the last two figures into one self-contained `outputs/dashboard.html` that works offline. Use the saved held-out scores without refitting. Let the slider step through every distinct score using full precision, plus the preset thresholds. Start at 0.20 and add buttons for 0.10, 0.20, and 0.50. As I move the slider, update the invitation count, confusion matrix, precision, recall, accuracy, and highlighted points on both curves. Keep the full curves and AUC visible. Show precision as undefined when nobody is invited. Include a button that chooses the highest threshold that reaches at least half of all deaths. Save the code that builds the dashboard in `analysis/`.
 
 **Test your dashboard.** At 0.20, check the counts against Section 5. Then move the slider to 0.50. Accuracy rises, but only **15 of 297** deaths are flagged. Why does AUC stay fixed?
 
 **Compare with a neighbor.** Suppose you can send at most 600 invitations. Can you reach half of the people who died? Use the dashboard to defend your answer with an invitation count and a recall value.
-
-[Next: Think Bigger](3_Think_Bigger.md)
